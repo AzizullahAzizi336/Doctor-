@@ -21,7 +21,11 @@ jobs:
         run: mkdir -p work && unzip -q DoctorApp.zip -d work
       - name: Apply app fixes and expand medicine dictionary
         run: python doctor-patch.py
-      - uses: actions/setup-java@v4\n        with:\n          distribution: temurin\n          java-version: '17'\n      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.7"
       - name: Build debug APK
@@ -40,6 +44,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Doctor-Azize-Source
-          path: DoctorApp.zip
+          path: work/DoctorApp
           if-no-files-found: error
           retention-days: 14
