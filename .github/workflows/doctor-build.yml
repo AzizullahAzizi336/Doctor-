@@ -21,6 +21,8 @@ jobs:
         run: mkdir -p work && unzip -q DoctorApp.zip -d work
       - name: Apply app fixes and expand medicine dictionary
         run: python doctor-patch.py
+      - name: Remove placeholder vector icon
+        run: rm -f work/DoctorApp/app/src/main/res/drawable/ic_launcher.xml
       - name: Install supplied doctor photo as app icon
         run: |
           mkdir -p work/DoctorApp/app/src/main/res/drawable-nodpi
