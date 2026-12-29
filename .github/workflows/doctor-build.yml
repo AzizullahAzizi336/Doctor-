@@ -21,6 +21,10 @@ jobs:
         run: mkdir -p work && unzip -q DoctorApp.zip -d work
       - name: Apply app fixes and expand medicine dictionary
         run: python doctor-patch.py
+      - name: Install supplied doctor photo as app icon
+        run: |
+          mkdir -p work/DoctorApp/app/src/main/res/drawable-nodpi
+          base64 -d doctor-icon.jpg.b64 > work/DoctorApp/app/src/main/res/drawable-nodpi/ic_launcher.jpg
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
