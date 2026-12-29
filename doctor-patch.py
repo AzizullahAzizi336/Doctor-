@@ -47,17 +47,18 @@ extra = [
 ("Permethrin 5%","Lyclear","د سکابيز/خارښک لپاره","Scabies","د استعمال لارښوونې او د نږدې تماس کسانو ارزونه مهمه ده","Follow application instructions; close contacts may need assessment"),
 ("Allopurinol","Zyloric","د يوریک اسيد او نقرس د اوږدمهاله کنټرول لپاره","Long-term uric acid/gout control","د پوستکي دانې يا تڼاکې بيړنۍ ارزونه غواړي","Rash or blisters need urgent assessment"),
 ]
+# Repair the missing separator in the original offline medicine array.
+s = s.replace("'Amlodipine|Norvasc, Amlong|د وينې لوړ فشار|High blood pressure|نسخه؛ د پښو پړسوب، سرګرځي|Prescription; ankle swelling, dizziness'", "'Amlodipine|Norvasc, Amlong|د وينې لوړ فشار|High blood pressure|نسخه؛ د پښو پړسوب، سرګرځي|Prescription; ankle swelling, dizziness',")
 needle = "].map(x=>x.split('|'));"
 assert needle in s
-lines = [json.dumps("|".join(row), ensure_ascii=False) + "," for row in extra]
-s = s.replace(needle, "\\n".join(lines) + "\\n" + needle, 1)
-s = s.replace(needle, ",\n".join(lines) + "\n" + needle, 1)
+lines = [json.dumps("|".join(row), ensure_ascii=False) for row in extra]
+s = s.replace(needle, ",\\n".join(lines) + "\\n" + needle, 1)
 s = s.replace("const h=el('h2','NLEM India 2022')", "const h=el('h2',t('د هند د ضروري درملو نوملړ (۲۰۲۲) — د پاکستان رسمي نوملړ نه دی','India Essential Medicines List (2022) — not an official Pakistan list'))")
 html.write_text(s, encoding="utf-8")
 
 manifest = app / "app/src/main/AndroidManifest.xml"
 m = manifest.read_text(encoding="utf-8")
-m = m.replace('<application android:label="DOCTOR 🏥" android:allowBackup="false"', '<application android:label="Azize Doctor" android:icon="@drawable/ic_launcher" android:roundIcon="@drawable/ic_launcher" android:allowBackup="false" android:supportsRtl="true"')
+m = m.replace('<application android:label="DOCTOR 🏥" android:allowBackup="false"', '<application android:label="DOCTOR 🏥" android:icon="@drawable/ic_launcher" android:roundIcon="@drawable/ic_launcher" android:allowBackup="false" android:supportsRtl="true"')
 manifest.write_text(m, encoding="utf-8")
 
 main = app / "app/src/main/java/com/azize/doctor/MainActivity.java"
