@@ -49,8 +49,8 @@ extra = [
 ]
 needle = "].map(x=>x.split('|'));"
 assert needle in s
-lines = [json.dumps("|".join(row), ensure_ascii=False) for row in extra]
-s = s.replace(needle, ",\\n".join(lines) + "\\n" + needle, 1)
+lines = [json.dumps("|".join(row), ensure_ascii=False) + "," for row in extra]
+s = s.replace(needle, "\\n".join(lines) + "\\n" + needle, 1)
 s = s.replace(needle, ",\n".join(lines) + "\n" + needle, 1)
 s = s.replace("const h=el('h2','NLEM India 2022')", "const h=el('h2',t('د هند د ضروري درملو نوملړ (۲۰۲۲) — د پاکستان رسمي نوملړ نه دی','India Essential Medicines List (2022) — not an official Pakistan list'))")
 html.write_text(s, encoding="utf-8")
