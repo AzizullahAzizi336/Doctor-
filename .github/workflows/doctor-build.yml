@@ -1,0 +1,43 @@
+name: Build Doctor Android APK
+on:
+  push:
+    paths:
+      - "DoctorApp.zip"
+      - "doctor-patch.py"
+      - ".github/workflows/doctor-build.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Apply app fixes and expand medicine dictionary
+        run: python doctor-patch.py
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+      - name: Build debug APK
+        working-directory: work/DoctorApp
+        run: gradle --no-daemon clean assembleDebug
+      - name: Verify APK
+        run: |
+          test -s work/DoctorApp/app/build/outputs/apk/debug/app-debug.apk
+          unzip -t work/DoctorApp/app/build/outputs/apk/debug/app-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Doctor-Azize-APK
+          path: work/DoctorApp/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Doctor-Azize-Source
+          path: DoctorApp.zip
+          if-no-files-found: error
+          retention-days: 14
