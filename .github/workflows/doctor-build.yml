@@ -4,6 +4,7 @@ on:
     paths:
       - "DoctorApp.zip"
       - "doctor-patch.py"
+      - "doctor-index.html"
       - ".github/workflows/doctor-build.yml"
   workflow_dispatch:
 permissions:
@@ -43,13 +44,13 @@ jobs:
           unzip -t work/DoctorApp/app/build/outputs/apk/debug/app-debug.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Doctor-Azize-APK
+          name: DOCTOR-APK
           path: work/DoctorApp/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
-          name: Doctor-Azize-Source
+          name: DOCTOR-Source
           path: work/DoctorApp
           if-no-files-found: error
           retention-days: 14
